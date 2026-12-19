@@ -1,3 +1,4 @@
+import { copyFileSync } from 'fs'
 import { resolve } from 'path'
 import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
@@ -12,6 +13,13 @@ export default defineConfig({
       include: ['src/**/*.ts', 'src/**/*.vue'],
       exclude: ['src/**/*.spec.ts'],
       bundleTypes: true,
+      // The same declarations under `.d.cts`: a `require()` host under node16 reads `.d.ts` as ESM.
+      // Each entry's declarations are one rolled file without relative imports, so a copy is enough.
+      afterBuild: () => {
+        for (const name of ['index', 'vue']) {
+          copyFileSync(resolve(import.meta.dirname, `dist/${name}.d.ts`), resolve(import.meta.dirname, `dist/${name}.d.cts`))
+        }
+      },
     }),
   ],
   build: {
