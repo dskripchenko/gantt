@@ -1,6 +1,6 @@
 {
   "name": "@dskripchenko/gantt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Timelines and Gantt charts: a zero-dependency TypeScript core (model, dates, time scales, geometry, undoable operations) and Vue components on @dskripchenko/ui — rows and groups, bars with progress, milestones, a today line, zoom, drag to move and resize, dependency links",
   "keywords": [
     "gantt",

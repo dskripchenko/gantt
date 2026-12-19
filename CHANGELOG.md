@@ -1,5 +1,11 @@
 # @dskripchenko/gantt
 
+## 0.1.1
+
+### Patch Changes
+
+- 81ed695: Types for `require()` under `moduleResolution: node16` and `nodenext`: the build also writes `dist/index.d.cts` and `dist/vue.d.cts`, and `exports["."]` and `exports["./vue"]` point `require.types` at them. Before, a CommonJS host read the `.d.ts` files as ESM ("Masquerading as ESM"). CI now also runs on Node 26 and checks the package with publint and arethetypeswrong.
+
 ## 0.1.0
 
 The first release.
